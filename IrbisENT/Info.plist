@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Info.plist — добавь эти ключи в свой Info.plist в Xcode
+  Xcode → TARGETS → Info → Custom iOS Target Properties
+-->
+<plist version="1.0">
+<dict>
+
+  <!-- Название приложения -->
+  <key>CFBundleDisplayName</key>
+  <string>Ирбис ЕНТ</string>
+
+  <!-- Bundle ID — должен совпадать с Apple Developer -->
+  <key>CFBundleIdentifier</key>
+  <string>kz.irbis.app</string>
+
+  <!-- Версия -->
+  <key>CFBundleShortVersionString</key>
+  <string>1.0</string>
+  <key>CFBundleVersion</key>
+  <string>1</string>
+
+  <!-- ОБЯЗАТЕЛЬНО: URL scheme для Google OAuth deep link -->
+  <key>CFBundleURLTypes</key>
+  <array>
+    <dict>
+      <key>CFBundleURLName</key>
+      <string>kz.irbis.app</string>
+      <key>CFBundleURLSchemes</key>
+      <array>
+        <string>kz.irbis.app</string>
+      </array>
+    </dict>
+  </dict>
+
+  <!-- ОБЯЗАТЕЛЬНО для AdMob: твой AdMob App ID -->
+  <!-- Замени на настоящий после регистрации на admob.google.com -->
+  <key>GADApplicationIdentifier</key>
+  <string>ca-app-pub-3940256099942544~1458002511</string>
+
+  <!-- Разрешить HTTP соединения (для Google Sheets CSV) -->
+  <key>NSAppTransportSecurity</key>
+  <dict>
+    <key>NSAllowsArbitraryLoads</key>
+    <false/>
+    <key>NSExceptionDomains</key>
+    <dict>
+      <key>docs.google.com</key>
+      <dict>
+        <key>NSExceptionAllowsInsecureHTTPLoads</key>
+        <false/>
+        <key>NSIncludesSubdomains</key>
+        <true/>
+      </dict>
+    </dict>
+  </dict>
+
+  <!-- Face ID / Touch ID описание (если будешь добавлять биометрию) -->
+  <!-- <key>NSFaceIDUsageDescription</key> -->
+  <!-- <string>Используется для быстрого входа</string> -->
+
+  <!-- Ориентация — только портрет -->
+  <key>UISupportedInterfaceOrientations</key>
+  <array>
+    <string>UIInterfaceOrientationPortrait</string>
+  </array>
+
+  <!-- Status bar -->
+  <key>UIStatusBarStyle</key>
+  <string>UIStatusBarStyleDefault</string>
+  <key>UIViewControllerBasedStatusBarAppearance</key>
+  <false/>
+
+  <!-- Launch screen -->
+  <key>UILaunchScreen</key>
+  <dict>
+    <key>UIColorName</key>
+    <string>AccentColor</string>
+  </dict>
+
+</dict>
+</plist>
